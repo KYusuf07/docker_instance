@@ -56,7 +56,14 @@ resource "aws_security_group" "allow_docker" {
     protocol         = "tcp"
     cidr_blocks      =  ["0.0.0.0/0"]
   }
-  
+
+  ingress {
+    from_port        = 15672
+    to_port          = 15672
+    protocol         = "tcp"
+    cidr_blocks      =  ["0.0.0.0/0"]
+  }
+
   # outbound traffic
   egress {
     from_port        = 0
