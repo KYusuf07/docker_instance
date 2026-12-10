@@ -16,3 +16,14 @@ dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-co
 systemctl start docker
 systemctl enable docker
 usermod -aG docker ec2-user
+
+
+
+# lvextend -r -l +100%FREE /dev/mapper/RootVG-varVol
+# df -h /var
+
+# lsblk                                          # Confirm nvme0n1 shows the new EBS size
+# growpart /dev/nvme0n1 4                        # Expand partition 4 to fill the new disk size
+# pvresize /dev/nvme0n1p4                        # Register the added space in RootVG
+# lvextend -r -L +50G /dev/mapper/RootVG-varVol  # Extend LV and XFS filesystem together
+# df -h /var
